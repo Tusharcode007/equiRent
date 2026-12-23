@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /** One physical equipment unit, managed by exactly one lending desk. */
 @Entity
@@ -74,8 +75,9 @@ public class EquipmentItem {
         return tags;
     }
 
+    /** Surrounding spaces are removed so that complete-tag search can find every stored tag. */
     public void setTags(Set<String> tags) {
-        this.tags = new LinkedHashSet<>(tags);
+        this.tags = tags.stream().map(String::strip).collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     public LendingDeskProfile getOwner() {
