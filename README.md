@@ -2,7 +2,7 @@
 
 A Spring Boot API for campus lending desks and the equipment each desk manages.
 
-**Status:** the profiles and listings APIs are complete.
+It has two modules: **profiles** (the desks) and **listings** (individual equipment units, each owned by one desk).
 
 ## Run it
 
@@ -25,6 +25,8 @@ Tests use their own temporary databases and never touch your data.
 ## Database
 
 The application uses H2 stored in `./data`, created on first run, so there is nothing to install. Records survive a restart. To start fresh, stop the application and delete the `data` folder.
+
+The tables are created automatically. The settings are in `src/main/resources/application.properties`.
 
 ## Profiles API
 
@@ -92,3 +94,29 @@ A desk without equipment returns `[]`. A desk that does not exist returns 404.
 - Listings refer to their desk by `ownerId` in requests and responses. PUT and PATCH can move a listing to another desk.
 - `tags` may be an empty list. In PATCH, a supplied list replaces the whole set.
 - Emails are stored in lower case. Tags keep their case, and search matches the complete tag ignoring case.
+
+## Verification
+
+Automated: `./mvnw test` runs 64 tests, all passing.
+
+Over HTTP: the Postman collection in [`postman/`](postman/Campus-Equipment-Lending.postman_collection.json) sends 39 requests, all passing.
+
+1. Start the application with an empty database (see [Database](#database)). The sample emails must not exist yet.
+2. In Postman, import the collection and run it.
+3. Restart the application, then run only the folder **5. After a restart**.
+
+| Check | Result |
+|---|---|
+| Create, list, get, replace, patch and search, both modules | 201 for create, 200 for the rest |
+| Responses contain only DTO fields | Confirmed |
+| Records survive a restart | Desk and camera still present and still linked |
+| PATCH one field | Other fields unchanged |
+| PATCH with explicit `null` | Nothing changes |
+| Mixed-case tag search | Record found once |
+| Search without matches | `[]` |
+| Invalid input | 400 |
+| Missing record | 404 |
+| Duplicate email, also in different case | 409 |
+| 10 simultaneous creates with one email | One 201, nine 409 |
+| Listings of an existing owner | That owner's listings, or `[]` if there are none |
+| Listings of an unknown owner | 404 |
