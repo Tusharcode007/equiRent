@@ -2,11 +2,11 @@
 
 One phase at a time. Each phase is reviewed before the next one starts.
 
-## Phase 1: Foundation and persistence
+## Phase 1: Foundation and persistence (complete)
 
-- [ ] Project setup, database configuration, documentation
-- [ ] `LendingDeskProfile` and `EquipmentItem` entities
-- [ ] Both repositories with the required methods
+- [x] Project setup, database configuration, documentation
+- [x] `LendingDeskProfile` and `EquipmentItem` entities
+- [x] Both repositories with the required methods
 
 **Done when:** the application starts, every repository method is tested against a real database, and records survive a restart.
 **Covers:** F1–F6, R1–R5
